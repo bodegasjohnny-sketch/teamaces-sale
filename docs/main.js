@@ -183,4 +183,30 @@
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback);}else{fallback();}
     });
   }
+
+  /* ---------- Facility gallery lightbox ---------- */
+  (function(){
+    var lb=document.getElementById('lb'); if(!lb)return;
+    var items=[].slice.call(document.querySelectorAll('.gitem')); if(!items.length)return;
+    var img=document.getElementById('lb-img'), cap=document.getElementById('lb-cap'), idx=0, last=null;
+    function showAt(i){
+      idx=(i+items.length)%items.length;
+      var it=items[idx], th=it.querySelector('img');
+      img.src=it.dataset.full; img.alt=th.alt; cap.textContent=(idx+1)+' / '+items.length+'  '+th.alt;
+    }
+    function open(i){last=document.activeElement; showAt(i); lb.hidden=false; document.body.classList.add('lb-open'); document.getElementById('lb-close').focus();}
+    function close(){lb.hidden=true; document.body.classList.remove('lb-open'); if(last&&last.focus)last.focus();}
+    items.forEach(function(it,i){it.addEventListener('click',function(){open(i);});});
+    document.getElementById('lb-close').addEventListener('click',close);
+    document.getElementById('lb-prev').addEventListener('click',function(){showAt(idx-1);});
+    document.getElementById('lb-next').addEventListener('click',function(){showAt(idx+1);});
+    lb.addEventListener('click',function(e){if(e.target===lb)close();});
+    document.addEventListener('keydown',function(e){
+      if(lb.hidden)return;
+      if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')showAt(idx-1); else if(e.key==='ArrowRight')showAt(idx+1);
+    });
+    var tx=null;
+    lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;},{passive:true});
+    lb.addEventListener('touchend',function(e){if(tx===null)return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){showAt(idx+(dx<0?1:-1));} tx=null;},{passive:true});
+  })();
 })();
