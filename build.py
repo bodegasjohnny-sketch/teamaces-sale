@@ -33,7 +33,7 @@ tpl=open("index.tpl.html").read()
 for k,v in dict(GALLERY=gallery,BRANCHROWS=rows,HUBCARDS=hub,FRCARDS=fr,VEHICLES=vehicles,EMPLOYEES=emps,AWARDS=aw,TICK=t,TICK2=t.replace("<span>",'<span aria-hidden="true">')).items(): tpl=tpl.replace("{{"+k+"}}",v)
 import json,shutil,pathlib
 from PIL import Image,ImageDraw,ImageFont
-BASE="https://teamaces.johnnybodegas.com/"
+BASE="https://sale.teamacesdriving.com/"
 ld={"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":BASE+"#org","name":"TEAMACES DRIVING ACADEMY INC.","logo":BASE+"assets/logo-wordmark.png","address":{"@type":"PostalAddress","addressLocality":"Batangas City","addressCountry":"PH"}},{"@type":"WebPage","@id":BASE,"url":BASE,"name":"Business for Sale: TEAMACES DRIVING ACADEMY INC.","about":{"@id":BASE+"#org"},"inLanguage":"en"}]}
 tpl=tpl.replace("{{JSONLD}}",'<script type="application/ld+json">'+json.dumps(ld)+'</script>')
 open("index.html","w").write(tpl)
@@ -48,7 +48,7 @@ O.mkdir(); shutil.copytree("assets",O/"assets")
 if (_keep/"deck").exists(): shutil.copytree(_keep/"deck",_deck)
 shutil.rmtree(_keep)
 for f in ["index.html","styles.css","data.js","main.js"]: shutil.copy(f,O/f)
-(O/"CNAME").write_text("teamaces.johnnybodegas.com"); (O/".nojekyll").write_text("")
+(O/"CNAME").write_text("sale.teamacesdriving.com"); (O/".nojekyll").write_text("")
 (O/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+BASE+"sitemap.xml\n")
 (O/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+BASE+'</loc><lastmod>2026-12-12</lastmod></url></urlset>\n')
 FB="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf";FR="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -63,7 +63,7 @@ f1=ImageFont.truetype(FB,54);f2=ImageFont.truetype(FB,26);f3=ImageFont.truetype(
 y=110+pad.height
 d.rounded_rectangle([80,y,80+d.textlength("BUSINESS FOR SALE",font=f2)+40,y+46],23,fill="#F5B301");d.text((100,y+8),"BUSINESS FOR SALE",font=f2,fill="#061B3C")
 d.text((80,y+70),"LTO-accredited driving academy",font=f1,fill="#EEF3FA");d.text((80,y+140),"Batangas City, Philippines",font=f1,fill="#FFC845")
-d.text((80,H-70),"teamaces.johnnybodegas.com  |  Documents on request (NDA)",font=f3,fill="#94A3B8")
+d.text((80,H-70),"sale.teamacesdriving.com  |  Documents on request (NDA)",font=f3,fill="#94A3B8")
 im.save(O/"og.png",optimize=True)
 ic=Image.open("assets/logo-shield.png").convert("RGBA")
 ic.save(O/"favicon.ico",sizes=[(16,16),(32,32),(48,48)]);ic.resize((32,32)).save(O/"favicon-32.png");ic.convert("RGB").resize((180,180)).save(O/"apple-touch-icon.png")
