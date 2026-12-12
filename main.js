@@ -147,7 +147,7 @@
   function pick(name){var el=f?f.querySelector('input[name="'+name+'"]:checked'):null;return el?el.value:'';}
   function loiText(){
     var d=new Date(); var ds=d.toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
-    return ['LETTER OF INTENT ('+'\u20B1'+'10M+ Qualification)','Re: Acquisition of TEAMACES DRIVING ACADEMY INC.','Date: '+ds,'',
+    return ['LETTER OF INTENT','Re: Acquisition of TEAMACES DRIVING ACADEMY INC.','Date: '+ds,'',
       'To: Mark Rhein Lester Pulido, Founder & President','',
       'I hereby express my serious interest in acquiring TEAMACES DRIVING ACADEMY INC. and confirm that I am ready to sign an NDA to receive the confidential financial pack.','',
       'Buyer details',
@@ -171,7 +171,7 @@
   if(f){
     f.addEventListener('submit',function(ev){ev.preventDefault();
       var e=validate(); if(e){say(e,true);return;}
-      var url='mailto:president@teamacesdriving.com?subject='+encodeURIComponent('Letter of Intent ('+'\u20B1'+'10M+ Qualification) - TEAMACES DRIVING ACADEMY INC.')+'&body='+encodeURIComponent(loiText());
+      var url='mailto:president@teamacesdriving.com?subject='+encodeURIComponent('Letter of Intent - TEAMACES DRIVING ACADEMY INC.')+'&body='+encodeURIComponent(loiText());
       f.dataset.lastMailto=url;
       say('Opening your email app with the Letter of Intent. If nothing opens, use Copy LOI Text and paste it into your email.');
       window.location.href=url;});
