@@ -222,25 +222,32 @@
 
 <section class="s alt" id="inquire"><div class="wrap">
   <div class="kicker rv">Buyer inquiry</div>
-  <h2 class="rv">Letter of Intent &amp; direct contact</h2>
-  <p class="sub rv">For serious buyers: fill out the form below to prepare and submit a Letter of Intent (LOI), or contact the owner directly.</p>
-  <div class="grid g2 inq">
+  <h2 class="rv">Letter of Intent &amp; &#8369;10M qualification</h2>
+  <p class="sub rv">For serious buyers: complete this short Letter of Intent questionnaire (under 30 seconds) to qualify for the &#8369;10,000,000+ acquisition and unlock the confidential financial pack (NDA) or a direct meeting with Mark Rhein Lester Pulido (09397176901, president@teamacesdriving.com). You can also contact the owner directly.</p>
+  <div class="loi-grid inq">
     <div class="rv"><div class="card contact">
       <div class="kicker">Direct contact</div>
       <h3>Mark Rhein Lester Pulido</h3>
       <p class="role">Founder &amp; President</p>
       <a class="crow" href="tel:+639397176901"><span>Phone</span><b>09397176901</b></a>
-      <a class="crow" href="mailto:president@teamacesdriving.com"><span>Email</span><b>president@teamacesdriving.com</b></a>
+      <a class="crow" href="mailto:president@teamacesdriving.com"><span>Email</span><b>president@<wbr>teamacesdriving.com</b></a>
       <div class="crow"><span>Asking price</span><b>Available upon request with Letter of Intent</b></div>
     </div></div>
-    <form class="card rv" id="inq" novalidate aria-describedby="formnote">
-      <p id="formnote" class="note0" style="margin-top:0">Fill in the form, then send the Letter of Intent by email or copy the text to paste into your own email.</p>
-      <label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required>
-      <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
-      <label for="f-phone">Phone / Viber</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
-      <label for="f-type">Buyer type</label><select id="f-type" name="type"><option>Individual Buyer</option><option>Company or Investor</option><option>Broker</option></select>
-      <label for="f-time">Target timeline</label><select id="f-time" name="time"><option>Within 1 month</option><option>1 to 3 months</option><option>3 to 6 months</option><option>More than 6 months</option><option>Just exploring</option></select>
-      <label for="f-msg">Message / LOI notes</label><textarea id="f-msg" name="msg" rows="4"></textarea>
+    <form class="card rv loiform" id="inq" novalidate aria-describedby="formnote">
+      <div class="kicker">LOI qualification <span class="tag tag-est">&#8369;10M+</span></div>
+      <h3 class="loititle">Quick buyer questionnaire</h3>
+      <p id="formnote" class="note0">Tap the answers that fit you. Most questions are already pre-selected, so just check your details and send.</p>
+      <div class="fgrid">
+        <div><label for="f-name">Full name <em class="req">required</em></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div><label for="f-biz">Business or industry <em class="opt">optional</em></label><input id="f-biz" name="biz" placeholder="e.g. Franchising, Automotive, Real Estate, Retail"></div>
+        <div><label for="f-email">Email <em class="req">required</em></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="f-phone">Phone / Viber <em class="req">required</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <fieldset class="pills"><legend>1. Investment capacity (&#8369;10M qualification) <em class="req">required</em></legend><div class="pillrow"><label class="pillopt"><input type="radio" name="cap" value="Ready for &#8369;10M+ (Cash / Liquid)" checked><span>Ready for &#8369;10M+ (Cash / Liquid)</span></label><label class="pillopt"><input type="radio" name="cap" value="&#8369;10M+ via Financing / Partners"><span>&#8369;10M+ via Financing / Partners</span></label><label class="pillopt"><input type="radio" name="cap" value="Below &#8369;10M / Exploring"><span>Below &#8369;10M / Exploring</span></label></div></fieldset>
+      <fieldset class="pills"><legend>2. Buyer profile</legend><div class="pillrow"><label class="pillopt"><input type="radio" name="type" value="Individual Investor" checked><span>Individual Investor</span></label><label class="pillopt"><input type="radio" name="type" value="Company / Corporate Group"><span>Company / Corporate Group</span></label><label class="pillopt"><input type="radio" name="type" value="Broker / Representative"><span>Broker / Representative</span></label></div></fieldset>
+      <fieldset class="pills"><legend>3. Target acquisition timeline</legend><div class="pillrow"><label class="pillopt"><input type="radio" name="time" value="Immediate (Within 30 days)" checked><span>Immediate (Within 30 days)</span></label><label class="pillopt"><input type="radio" name="time" value="1 to 3 months"><span>1 to 3 months</span></label><label class="pillopt"><input type="radio" name="time" value="3 to 6 months"><span>3 to 6 months</span></label></div></fieldset>
+      <fieldset class="pills"><legend>4. Preferred next step</legend><div class="pillrow"><label class="pillopt"><input type="radio" name="next" value="Request Financials (NDA)" checked><span>Request Financials (NDA)</span></label><label class="pillopt"><input type="radio" name="next" value="Schedule Batangas Site Visit"><span>Schedule Batangas Site Visit</span></label><label class="pillopt"><input type="radio" name="next" value="Direct Call with Founder"><span>Direct Call with Founder</span></label></div></fieldset>
+      <label for="f-msg" class="notelbl">Notes <em class="opt">optional</em></label><input id="f-msg" name="msg">
       <div class="btnrow"><button class="btn btn-amber" type="submit" id="btn-send">Send Letter of Intent via Email</button><button class="btn btn-ghost" type="button" id="btn-copy">Copy LOI Text</button></div>
       <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
     </form>
