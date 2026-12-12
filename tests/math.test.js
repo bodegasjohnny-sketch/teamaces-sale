@@ -1,10 +1,12 @@
 const D = require("../data.js"); const assert = require("assert");
 const t = (n, f) => { f(); console.log("PASS", n); };
-t("main total 16677201", () => assert.strictEqual(D.mainTotal, 16677201));
+t("main total 17605105", () => assert.strictEqual(D.mainTotal, 17605105));
 t("combined monthly 900000", () => assert.strictEqual(D.combinedMonthly, 900000));
 t("fee monthly 45000", () => assert.strictEqual(D.feeMonthly, 45000));
 t("fee annual 540000 = fee2025", () => { assert.strictEqual(D.feeAnnual, 540000); assert.strictEqual(D.fee2025, D.feeAnnual); });
-t("fee 2026 YTD = 540000*293/365 (Jan1-Oct20)", () => { const days = (Date.UTC(2026,9,20)-Date.UTC(2026,0,1))/864e5+1; assert.strictEqual(days, 293); assert.strictEqual(Math.round(540000*days/365*100)/100, D.fee2026ytd); });
-t("fee total 973479.45", () => assert.strictEqual(D.feeTotal, 973479.45));
-t("grand total 17650680.45", () => assert.strictEqual(D.grandTotal, 17650680.45));
-t("peso format", () => assert.strictEqual(D.peso(D.grandTotal), "\u20B117,650,680.45"));
+t("fee 2026 YTD = 540000*346/365 (Jan1-Dec12)", () => { const days = (Date.UTC(2026,11,12)-Date.UTC(2026,0,1))/864e5+1; assert.strictEqual(days, 346); assert.strictEqual(Math.round(540000*days/365*100)/100, D.fee2026ytd); assert.strictEqual(D.fee2026ytd, 511890.41); });
+t("fee total 1051890.41", () => assert.strictEqual(D.feeTotal, 1051890.41));
+t("grand total 18656995.41", () => assert.strictEqual(D.grandTotal, 18656995.41));
+t("projections 940k and 1.44M", () => { assert.strictEqual(D.proj2027, 940000); assert.strictEqual(D.proj2028, 1440000); });
+t("renewals 4 + 5 = 9", () => { assert.strictEqual(D.franchise.filter(b=>b.renewal===2027).length, 4); assert.strictEqual(D.franchise.filter(b=>b.renewal===2028).length, 5); assert.strictEqual(D.hubs.length, 7); });
+t("peso format", () => assert.strictEqual(D.peso(D.grandTotal), "\u20B118,656,995.41"));
