@@ -148,7 +148,7 @@
   function loiText(){
     var d=new Date(); var ds=d.toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
     return ['LETTER OF INTENT','Re: Acquisition of TEAMACES DRIVING ACADEMY INC.','Date: '+ds,'',
-      'To: Mark Rhein Lester Pulido, Founder & President','',
+      'To: Johnny Bodegas, Authorized Acquisition Representative (TEAMACES DRIVING ACADEMY INC.)','',
       'I hereby express my serious interest in acquiring TEAMACES DRIVING ACADEMY INC. and confirm that I am ready to sign an NDA to receive the confidential financial pack.','',
       'Buyer details',
       'Name: '+val('f-name'),
@@ -171,14 +171,14 @@
   if(f){
     f.addEventListener('submit',function(ev){ev.preventDefault();
       var e=validate(); if(e){say(e,true);return;}
-      var url='mailto:president@teamacesdriving.com?subject='+encodeURIComponent('Letter of Intent - TEAMACES DRIVING ACADEMY INC.')+'&body='+encodeURIComponent(loiText());
+      var url='mailto:info@johnnybodegas.com?subject='+encodeURIComponent('Letter of Intent - TEAMACES DRIVING ACADEMY INC.')+'&body='+encodeURIComponent(loiText());
       f.dataset.lastMailto=url;
       say('Opening your email app with the Letter of Intent. If nothing opens, use Copy LOI Text and paste it into your email.');
       window.location.href=url;});
     document.getElementById('btn-copy').addEventListener('click',function(){
       var e=validate(); if(e){say(e,true);return;}
       var t=loiText();
-      function ok(){say('LOI text copied. Paste it into an email to president@teamacesdriving.com.');}
+      function ok(){say('LOI text copied. Paste it into an email to info@johnnybodegas.com.');}
       function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(x){say('Copy was blocked by your browser. Please select the text manually.',true);}document.body.removeChild(ta);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback);}else{fallback();}
     });
